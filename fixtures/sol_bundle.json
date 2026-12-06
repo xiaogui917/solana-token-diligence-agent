@@ -1,0 +1,226 @@
+{
+  "_fixture_notice": "FIXTURE DATA — synthetic-but-realistic offline bundle for Wrapped SOL shaped like CoinGecko API & Solana RPC responses. Intentionally omits holders_chart (404) to demonstrate partial-data Not-available handling.",
+  "is_fixture": true,
+  "reference_time": "2026-12-06T08:40:00Z",
+  "query": "SOL",
+  "mint": "So11111111111111111111111111111111111111112",
+  "coin_id": "wrapped-solana",
+  "resolution_method": "onchain_pool_search (fixture)",
+  "ohlcv_interval": "1d",
+  "comparables_category_id": "solana-ecosystem",
+  "comparables_category_name": "Solana Ecosystem",
+  "refs": {
+    "resolution": ["S1", "S2"],
+    "coin": "S2",
+    "token": "S3",
+    "info": "S4",
+    "top_holders": "S5",
+    "holders_chart": "S6",
+    "ohlcv": "S7",
+    "pools": "S8",
+    "comparables": "S9"
+  },
+  "source_log": [
+    {"key": "S1", "source": "CoinGecko", "endpoint": "/search?query=SOL", "status": 200, "fetched_at": "2026-12-06T08:40:00Z", "note": "fixture data"},
+    {"key": "S2", "source": "CoinGecko", "endpoint": "/coins/wrapped-solana?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false", "status": 200, "fetched_at": "2026-12-06T08:40:01Z", "note": "fixture data"},
+    {"key": "S3", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112?include=top_pools", "status": 200, "fetched_at": "2026-12-06T08:40:01Z", "note": "fixture data"},
+    {"key": "S4", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info", "status": 200, "fetched_at": "2026-12-06T08:40:02Z", "note": "fixture data"},
+    {"key": "S5", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders", "status": 200, "fetched_at": "2026-12-06T08:40:02Z", "note": "fixture data"},
+    {"key": "S6", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/holders_chart?days=30", "status": 404, "fetched_at": "2026-12-06T08:40:03Z", "note": "fixture simulated 404 (omitted holders_chart)"},
+    {"key": "S7", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/day?limit=30", "status": 200, "fetched_at": "2026-12-06T08:40:03Z", "note": "fixture data"},
+    {"key": "S8", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1", "status": 200, "fetched_at": "2026-12-06T08:40:04Z", "note": "fixture data"},
+    {"key": "S9", "source": "CoinGecko", "endpoint": "/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=10&page=1", "status": 200, "fetched_at": "2026-12-06T08:40:04Z", "note": "fixture data"},
+    {"key": "S10", "source": "Solana RPC", "endpoint": "RPC POST getAccountInfo", "status": 200, "fetched_at": "2026-12-06T08:40:05Z", "note": "fixture data"},
+    {"key": "S11", "source": "Solana RPC", "endpoint": "RPC POST getTokenSupply", "status": 200, "fetched_at": "2026-12-06T08:40:05Z", "note": "fixture data"},
+    {"key": "S12", "source": "Solana RPC", "endpoint": "RPC POST getSlot", "status": 200, "fetched_at": "2026-12-06T08:40:05Z", "note": "fixture data"}
+  ],
+  "coin": {
+    "id": "wrapped-solana",
+    "symbol": "sol",
+    "name": "Wrapped SOL",
+    "market_cap_rank": 42,
+    "categories": ["Solana Ecosystem", "Wrapped-Tokens"],
+    "platforms": {
+      "solana": "So11111111111111111111111111111111111111112"
+    },
+    "market_data": {
+      "current_price": {"usd": 58.4573452882},
+      "market_cap": {"usd": 798166444.86},
+      "fully_diluted_valuation": {"usd": 798166444.86},
+      "total_volume": {"usd": 145820000.0},
+      "price_change_percentage_24h": -1.84,
+      "total_supply": 13653826.408362632
+    }
+  },
+  "token": {
+    "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "coingecko_coin_id": "wrapped-solana",
+        "total_supply": "13653826408362632.0",
+        "price_usd": "58.4573452882",
+        "fdv_usd": "798166444.858188",
+        "market_cap_usd": "798166444.858188",
+        "total_reserve_in_usd": "160420500.0",
+        "volume_usd": {"h24": "145820000.0"},
+        "price_change_percentage": {"h24": "-1.84"}
+      }
+    },
+    "included": []
+  },
+  "info": {
+    "data": {
+      "attributes": {
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "coingecko_coin_id": "wrapped-solana",
+        "description": "FIXTURE DATA: Native SOL wrapped SPL mint.",
+        "websites": ["https://solana.com"],
+        "twitter_handle": "solana",
+        "telegram_handle": null,
+        "discord_url": "https://solana.com/discord",
+        "gt_score": 89.2,
+        "gt_verified": true,
+        "holders": {
+          "count": 2450120,
+          "distribution_percentage": {
+            "top_10": "22.4100",
+            "11_20": "7.1200",
+            "21_40": "8.4500",
+            "rest": "62.0200"
+          },
+          "last_updated": "2026-12-06T08:38:31Z"
+        },
+        "is_honeypot": "no",
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "developer_address": null,
+        "developer_holding_percentage": 0.0,
+        "is_nsfw": false
+      }
+    }
+  },
+  "top_holders": {
+    "data": {
+      "attributes": {
+        "last_updated_at": "2026-12-06T08:38:31Z",
+        "holders": [
+          {"rank": 1, "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE", "label": "Orca Whirlpool Vault (Fixture)", "amount": "680100.0", "percentage": "4.9810", "value": "39756840.53"},
+          {"rank": 2, "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2", "label": "Raydium AMM Pool (Fixture)", "amount": "540200.0", "percentage": "3.9564", "value": "31578657.92"},
+          {"rank": 3, "address": "HJPjoWUrhoZzkNfRpHuieeFk9WcZWjwy6PBjZ81ngndJ", "label": "DEX Liquidity Reserve (Fixture)", "amount": "410000.0", "percentage": "3.0028", "value": "23967511.57"},
+          {"rank": 4, "address": "7qbRF6YsyGuLUVs6Y1q64bdVrfe4ZcUUz1JRdoVNUJnm", "label": null, "amount": "325000.0", "percentage": "2.3803", "value": "18998637.22"},
+          {"rank": 5, "address": "3emsAVdmGKERbHjmGfQ6oZ1e35dkf5iYcS6U4CPEJtaa", "label": null, "amount": "280000.0", "percentage": "2.0507", "value": "16368056.68"}
+        ]
+      }
+    }
+  },
+  "holders_chart": null,
+  "ohlcv": {
+    "data": {
+      "attributes": {
+        "ohlcv_list": [
+          [1796515200, 59.55, 60.12, 57.90, 58.4573, 145820000],
+          [1796428800, 60.20, 61.10, 59.05, 59.5500, 138400000],
+          [1796342400, 58.90, 60.80, 58.50, 60.2000, 129100000],
+          [1796256000, 57.60, 59.30, 57.10, 58.9000, 118500000],
+          [1796169600, 56.80, 58.20, 56.40, 57.6000, 112000000],
+          [1796083200, 57.90, 58.50, 56.10, 56.8000, 121400000],
+          [1795996800, 59.10, 59.80, 57.40, 57.9000, 127900000],
+          [1795910400, 58.40, 59.60, 58.00, 59.1000, 115200000],
+          [1795824000, 57.20, 58.90, 56.90, 58.4000, 109400000],
+          [1795737600, 56.10, 57.70, 55.80, 57.2000, 118700000],
+          [1795651200, 55.40, 56.80, 55.10, 56.1000, 106300000],
+          [1795564800, 56.30, 57.10, 55.00, 55.4000, 124500000],
+          [1795478400, 57.10, 57.90, 56.00, 56.3000, 131200000],
+          [1795392000, 56.50, 57.60, 56.10, 57.1000, 119800000]
+        ]
+      }
+    }
+  },
+  "pools": {
+    "data": [
+      {
+        "id": "solana_Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "type": "pool",
+        "attributes": {
+          "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "name": "SOL / USDC",
+          "base_token_price_usd": "58.457345",
+          "reserve_in_usd": "68420500.0",
+          "volume_usd": {"h24": "64120000.0"},
+          "transactions": {"h24": {"buys": 82410, "sells": 81920}},
+          "pool_created_at": "2023-03-14T12:00:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "orca"}}}
+      },
+      {
+        "id": "solana_58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+        "type": "pool",
+        "attributes": {
+          "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+          "name": "SOL / USDC (AMM)",
+          "base_token_price_usd": "58.456900",
+          "reserve_in_usd": "52100000.0",
+          "volume_usd": {"h24": "48900000.0"},
+          "transactions": {"h24": {"buys": 54120, "sells": 53810}},
+          "pool_created_at": "2021-08-19T00:00:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "raydium"}}}
+      },
+      {
+        "id": "solana_BVRbyLjjfSBcoyiYFUxFjLYrKnPYS9DbYEoHSdniRLsE",
+        "type": "pool",
+        "attributes": {
+          "address": "BVRbyLjjfSBcoyiYFUxFjLYrKnPYS9DbYEoHSdniRLsE",
+          "name": "SOL / USDT",
+          "base_token_price_usd": "58.458100",
+          "reserve_in_usd": "39900000.0",
+          "volume_usd": {"h24": "32800000.0"},
+          "transactions": {"h24": {"buys": 31200, "sells": 30850}},
+          "pool_created_at": "2022-05-10T09:30:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "meteora"}}}
+      }
+    ]
+  },
+  "comparables": [
+    {"id": "jupiter-exchange-solana", "symbol": "jup", "name": "Jupiter", "current_price": 0.612, "market_cap": 840000000, "price_change_percentage_24h": 1.45, "market_cap_rank": 68},
+    {"id": "raydium", "symbol": "ray", "name": "Raydium", "current_price": 1.84, "market_cap": 535000000, "price_change_percentage_24h": 0.85, "market_cap_rank": 92},
+    {"id": "wrapped-solana", "symbol": "sol", "name": "Wrapped SOL", "current_price": 58.4573, "market_cap": 798166445, "price_change_percentage_24h": -1.84, "market_cap_rank": 42}
+  ],
+  "rpc": {
+    "available": true,
+    "source_refs": ["S10", "S11", "S12"],
+    "slot": 309124519,
+    "account_info": {
+      "value": {
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "data": {
+          "parsed": {
+            "type": "mint",
+            "info": {
+              "decimals": 9,
+              "freezeAuthority": null,
+              "mintAuthority": null,
+              "isInitialized": true,
+              "supply": "13653826408362632"
+            }
+          }
+        }
+      }
+    },
+    "token_supply": {
+      "value": {
+        "amount": "13653826408362632",
+        "decimals": 9,
+        "uiAmountString": "13653826.408362632"
+      }
+    }
+  }
+}

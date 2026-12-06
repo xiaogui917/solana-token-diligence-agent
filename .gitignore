@@ -1,0 +1,11 @@
+.env
+.secrets
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+out/
+*.egg-info/
+.venv/
+venv/
+.DS_Store

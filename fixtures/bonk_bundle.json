@@ -1,0 +1,283 @@
+{
+  "_fixture_notice": "FIXTURE DATA — synthetic-but-realistic offline bundle shaped like CoinGecko API & Solana RPC responses for offline demo and unit tests. Do not treat as live market data.",
+  "is_fixture": true,
+  "reference_time": "2026-12-06T08:40:00Z",
+  "query": "BONK",
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "coin_id": "bonk",
+  "resolution_method": "coingecko_search_platform (fixture)",
+  "ohlcv_interval": "1d",
+  "comparables_category_id": "meme-token",
+  "comparables_category_name": "Meme",
+  "refs": {
+    "resolution": ["S1", "S2"],
+    "coin": "S2",
+    "token": "S3",
+    "info": "S4",
+    "top_holders": "S5",
+    "holders_chart": "S6",
+    "ohlcv": "S7",
+    "pools": "S8",
+    "comparables": "S9"
+  },
+  "source_log": [
+    {"key": "S1", "source": "CoinGecko", "endpoint": "/search?query=BONK", "status": 200, "fetched_at": "2026-12-06T08:40:00Z", "note": "fixture data"},
+    {"key": "S2", "source": "CoinGecko", "endpoint": "/coins/bonk?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false", "status": 200, "fetched_at": "2026-12-06T08:40:01Z", "note": "fixture data"},
+    {"key": "S3", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools", "status": 200, "fetched_at": "2026-12-06T08:40:01Z", "note": "fixture data"},
+    {"key": "S4", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info", "status": 200, "fetched_at": "2026-12-06T08:40:02Z", "note": "fixture data"},
+    {"key": "S5", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders", "status": 200, "fetched_at": "2026-12-06T08:40:02Z", "note": "fixture data"},
+    {"key": "S6", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/holders_chart?days=30", "status": 200, "fetched_at": "2026-12-06T08:40:03Z", "note": "fixture data"},
+    {"key": "S7", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/ohlcv/day?limit=30", "status": 200, "fetched_at": "2026-12-06T08:40:03Z", "note": "fixture data"},
+    {"key": "S8", "source": "CoinGecko", "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1", "status": 200, "fetched_at": "2026-12-06T08:40:04Z", "note": "fixture data"},
+    {"key": "S9", "source": "CoinGecko", "endpoint": "/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=10&page=1", "status": 200, "fetched_at": "2026-12-06T08:40:04Z", "note": "fixture data"},
+    {"key": "S10", "source": "Solana RPC", "endpoint": "RPC POST getAccountInfo", "status": 200, "fetched_at": "2026-12-06T08:40:05Z", "note": "fixture data"},
+    {"key": "S11", "source": "Solana RPC", "endpoint": "RPC POST getTokenSupply", "status": 200, "fetched_at": "2026-12-06T08:40:05Z", "note": "fixture data"},
+    {"key": "S12", "source": "Solana RPC", "endpoint": "RPC POST getSlot", "status": 200, "fetched_at": "2026-12-06T08:40:05Z", "note": "fixture data"}
+  ],
+  "coin": {
+    "id": "bonk",
+    "symbol": "bonk",
+    "name": "Bonk",
+    "market_cap_rank": 163,
+    "categories": ["Meme", "Dog-Themed", "Solana Ecosystem"],
+    "platforms": {
+      "solana": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    "market_data": {
+      "current_price": {"usd": 0.00000175611},
+      "market_cap": {"usd": 154598011},
+      "fully_diluted_valuation": {"usd": 154527622},
+      "total_volume": {"usd": 18420115},
+      "price_change_percentage_24h": 4.32,
+      "total_supply": 87994262948215.57
+    }
+  },
+  "token": {
+    "data": {
+      "id": "solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "type": "token",
+      "attributes": {
+        "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "name": "Bonk",
+        "symbol": "BONK",
+        "decimals": 5,
+        "coingecko_coin_id": "bonk",
+        "total_supply": "8799426294821557135.0",
+        "price_usd": "0.00000175611013",
+        "fdv_usd": "154527622.41",
+        "market_cap_usd": "154598011.0",
+        "total_reserve_in_usd": "4285410.50",
+        "volume_usd": {"h24": "18420115.20"},
+        "price_change_percentage": {"h24": "4.32"}
+      }
+    },
+    "included": [
+      {
+        "id": "solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+        "type": "pool",
+        "attributes": {
+          "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+          "name": "Bonk / SOL",
+          "base_token_price_usd": "0.00000175611013",
+          "reserve_in_usd": "1845200.40",
+          "volume_usd": {"h24": "6120400.15"},
+          "transactions": {"h24": {"buys": 4820, "sells": 4390}},
+          "pool_created_at": "2022-12-29T00:00:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "raydium"}}}
+      }
+    ]
+  },
+  "info": {
+    "data": {
+      "attributes": {
+        "name": "Bonk",
+        "symbol": "BONK",
+        "decimals": 5,
+        "coingecko_coin_id": "bonk",
+        "description": "FIXTURE DATA: Solana community meme coin.",
+        "websites": ["https://bonkcoin.com"],
+        "twitter_handle": "bonk_inu",
+        "telegram_handle": null,
+        "discord_url": "https://discord.gg/bonk",
+        "gt_score": 75.58,
+        "gt_verified": true,
+        "holders": {
+          "count": 1015166,
+          "distribution_percentage": {
+            "top_10": "40.7791",
+            "11_20": "9.7961",
+            "21_40": "11.3861",
+            "rest": "38.0387"
+          },
+          "last_updated": "2026-12-06T08:38:31Z"
+        },
+        "is_honeypot": "unknown",
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "developer_address": null,
+        "developer_holding_percentage": 0.0,
+        "is_nsfw": false
+      }
+    }
+  },
+  "top_holders": {
+    "data": {
+      "attributes": {
+        "last_updated_at": "2026-12-06T08:38:31Z",
+        "holders": [
+          {"rank": 1, "address": "51yZ9V2b1M2p9m8P1aB5cD6eF7gH8iJ9kL0mN1oP2qR3s", "label": "Binance Hot Wallet (Fixture)", "amount": "9147095173273.732", "percentage": "10.3951", "value": "16063306.50"},
+          {"rank": 2, "address": "7xK9mN1oP2qR3sT4uV5wX6yZ7aB8cD9eF0gH1iJ2kL3m", "label": "DAO Treasury Vault (Fixture)", "amount": "6325000000000.0", "percentage": "7.1880", "value": "11107396.57"},
+          {"rank": 3, "address": "9mN1oP2qR3sT4uV5wX6yZ7aB8cD9eF0gH1iJ2kL3mN4p", "label": null, "amount": "4910000000000.0", "percentage": "5.5799", "value": "8622500.74"},
+          {"rank": 4, "address": "2aB8cD9eF0gH1iJ2kL3mN4pQ5rS6tU7vW8xY9zA1bC2d", "label": "OKX Custody (Fixture)", "amount": "3820000000000.0", "percentage": "4.3412", "value": "6708340.70"},
+          {"rank": 5, "address": "3cD9eF0gH1iJ2kL3mN4pQ5rS6tU7vW8xY9zA1bC2dE3f", "label": null, "amount": "3110000000000.0", "percentage": "3.5343", "value": "5461502.50"},
+          {"rank": 6, "address": "4eF0gH1iJ2kL3mN4pQ5rS6tU7vW8xY9zA1bC2dE3fG4h", "label": null, "amount": "2490000000000.0", "percentage": "2.8297", "value": "4372714.22"},
+          {"rank": 7, "address": "6gH1iJ2kL3mN4pQ5rS6tU7vW8xY9zA1bC2dE3fG4hJ5k", "label": null, "amount": "2010000000000.0", "percentage": "2.2842", "value": "3529781.36"},
+          {"rank": 8, "address": "8iJ2kL3mN4pQ5rS6tU7vW8xY9zA1bC2dE3fG4hJ5kL6m", "label": null, "amount": "1650000000000.0", "percentage": "1.8751", "value": "2897581.71"},
+          {"rank": 9, "address": "AmN4pQ5rS6tU7vW8xY9zA1bC2dE3fG4hJ5kL6mN7pQ8r", "label": null, "amount": "1340000000000.0", "percentage": "1.5228", "value": "2353187.57"},
+          {"rank": 10, "address": "BpQ5rS6tU7vW8xY9zA1bC2dE3fG4hJ5kL6mN7pQ8rS9t", "label": null, "amount": "1081200000000.0", "percentage": "1.2287", "value": "1898706.27"}
+        ]
+      }
+    }
+  },
+  "holders_chart": {
+    "data": {
+      "attributes": {
+        "token_holders_list": [
+          ["2026-11-07T00:00:00.000Z", 1026817],
+          ["2026-11-10T00:00:00.000Z", 1025104],
+          ["2026-11-14T00:00:00.000Z", 1023412],
+          ["2026-11-18T00:00:00.000Z", 1021890],
+          ["2026-11-22T00:00:00.000Z", 1019950],
+          ["2026-11-26T00:00:00.000Z", 1018440],
+          ["2026-11-30T00:00:00.000Z", 1017025],
+          ["2026-12-03T00:00:00.000Z", 1016110],
+          ["2026-12-06T00:00:00.000Z", 1015166]
+        ]
+      }
+    }
+  },
+  "ohlcv": {
+    "data": {
+      "attributes": {
+        "ohlcv_list": [
+          [1796515200, 0.00000168, 0.00000179, 0.00000166, 0.00000175611, 18420115],
+          [1796428800, 0.00000164, 0.00000171, 0.00000161, 0.000001683, 15210400],
+          [1796342400, 0.00000169, 0.00000172, 0.00000160, 0.000001640, 14900200],
+          [1796256000, 0.00000174, 0.00000177, 0.00000167, 0.000001690, 16110500],
+          [1796169600, 0.00000181, 0.00000183, 0.00000172, 0.000001740, 19300100],
+          [1796083200, 0.00000177, 0.00000184, 0.00000174, 0.000001810, 17450000],
+          [1795996800, 0.00000172, 0.00000179, 0.00000170, 0.000001770, 14120000],
+          [1795910400, 0.00000166, 0.00000175, 0.00000165, 0.000001720, 13800000],
+          [1795824000, 0.00000161, 0.00000168, 0.00000159, 0.000001660, 12950000],
+          [1795737600, 0.00000165, 0.00000169, 0.00000158, 0.000001610, 15100000],
+          [1795651200, 0.00000171, 0.00000173, 0.00000163, 0.000001650, 16020000],
+          [1795564800, 0.00000176, 0.00000179, 0.00000169, 0.000001710, 17890000],
+          [1795478400, 0.00000183, 0.00000186, 0.00000174, 0.000001760, 20400000],
+          [1795392000, 0.00000190, 0.00000194, 0.00000181, 0.000001830, 22100000],
+          [1795305600, 0.00000185, 0.00000192, 0.00000182, 0.000001900, 19800000],
+          [1795219200, 0.00000179, 0.00000188, 0.00000176, 0.000001850, 16700000],
+          [1795132800, 0.00000174, 0.00000181, 0.00000171, 0.000001790, 14500000],
+          [1795046400, 0.00000170, 0.00000177, 0.00000168, 0.000001740, 13900000],
+          [1794960000, 0.00000175, 0.00000179, 0.00000167, 0.000001700, 15600000],
+          [1794873600, 0.00000182, 0.00000185, 0.00000173, 0.000001750, 16900000]
+        ]
+      }
+    }
+  },
+  "pools": {
+    "data": [
+      {
+        "id": "solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+        "type": "pool",
+        "attributes": {
+          "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+          "name": "Bonk / SOL",
+          "base_token_price_usd": "0.00000175611013",
+          "reserve_in_usd": "1845200.40",
+          "volume_usd": {"h24": "6120400.15"},
+          "transactions": {"h24": {"buys": 4820, "sells": 4390}},
+          "pool_created_at": "2022-12-29T00:00:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "raydium"}}}
+      },
+      {
+        "id": "solana_8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+        "type": "pool",
+        "attributes": {
+          "address": "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+          "name": "BONK / USDC",
+          "base_token_price_usd": "0.00000175605",
+          "reserve_in_usd": "1240300.10",
+          "volume_usd": {"h24": "4910220.80"},
+          "transactions": {"h24": {"buys": 3910, "sells": 3640}},
+          "pool_created_at": "2023-01-12T10:15:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "orca"}}}
+      },
+      {
+        "id": "solana_3nMFwZXwY1s1M5s8vYAHqd4wGs4iSxXE4LRoUMMYqEgF",
+        "type": "pool",
+        "attributes": {
+          "address": "3nMFwZXwY1s1M5s8vYAHqd4wGs4iSxXE4LRoUMMYqEgF",
+          "name": "BONK / SOL (CLMM)",
+          "base_token_price_usd": "0.00000175599",
+          "reserve_in_usd": "795400.00",
+          "volume_usd": {"h24": "3880100.45"},
+          "transactions": {"h24": {"buys": 2740, "sells": 2590}},
+          "pool_created_at": "2023-11-18T14:22:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "meteora"}}}
+      },
+      {
+        "id": "solana_6oFWmL4rn4x8P1gK7F6S5Kczqtc9FomP3ueKuyA9B2",
+        "type": "pool",
+        "attributes": {
+          "address": "6oFWmL4rn4x8P1gK7F6S5Kczqtc9FomP3ueKuyA9B2",
+          "name": "BONK / USDT",
+          "base_token_price_usd": "0.00000175610",
+          "reserve_in_usd": "404510.00",
+          "volume_usd": {"h24": "1140210.00"},
+          "transactions": {"h24": {"buys": 890, "sells": 810}},
+          "pool_created_at": "2024-02-04T08:00:00Z"
+        },
+        "relationships": {"dex": {"data": {"id": "raydium-clmm"}}}
+      }
+    ]
+  },
+  "comparables": [
+    {"id": "dogwifcoin", "symbol": "wif", "name": "dogwifhat", "current_price": 0.482, "market_cap": 481500000, "price_change_percentage_24h": 2.95, "market_cap_rank": 98},
+    {"id": "popcat", "symbol": "popcat", "name": "Popcat", "current_price": 0.214, "market_cap": 209700000, "price_change_percentage_24h": -1.45, "market_cap_rank": 144},
+    {"id": "bonk", "symbol": "bonk", "name": "Bonk", "current_price": 0.00000175611, "market_cap": 154598011, "price_change_percentage_24h": 4.32, "market_cap_rank": 163},
+    {"id": "book-of-meme", "symbol": "bome", "name": "BOOK OF MEME", "current_price": 0.00141, "market_cap": 97200000, "price_change_percentage_24h": 1.12, "market_cap_rank": 225}
+  ],
+  "rpc": {
+    "available": true,
+    "source_refs": ["S10", "S11", "S12"],
+    "slot": 309124512,
+    "account_info": {
+      "value": {
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "data": {
+          "parsed": {
+            "type": "mint",
+            "info": {
+              "decimals": 5,
+              "freezeAuthority": null,
+              "mintAuthority": null,
+              "isInitialized": true,
+              "supply": "8799426294821557135"
+            }
+          }
+        }
+      }
+    },
+    "token_supply": {
+      "value": {
+        "amount": "8799426294821557135",
+        "decimals": 5,
+        "uiAmountString": "87994262948215.57135"
+      }
+    }
+  }
+}

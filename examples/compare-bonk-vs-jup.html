@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BONK vs JUP — Solana Token Comparison</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --ok: #059669;
+  --ok-bg: #ecfdf5;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --elev: #ea580c;
+  --elev-bg: #fff7ed;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
+.fixture-banner {
+  background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+  padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; font-size: 0.92rem;
+}
+.header-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 24px; margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center;
+}
+.token-id { display: flex; align-items: center; gap: 14px; }
+.token-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.token-title h1 { margin: 0; font-size: 1.55rem; }
+.token-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+.price-block { text-align: right; }
+.price-main { font-size: 1.7rem; font-weight: 700; }
+.pos { color: var(--ok); font-weight: 600; }
+.neg { color: var(--danger); font-weight: 600; }
+.attr-strip {
+  font-size: 0.85rem; color: var(--muted); margin: 0 0 18px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.verdict-banner {
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  border: 1px solid var(--border);
+}
+.band-lower { background: var(--ok-bg); border-color: #a7f3d0; color: #065f46; }
+.band-moderate { background: var(--warn-bg); border-color: #fde68a; color: #92400e; }
+.band-elevated { background: var(--elev-bg); border-color: #fed7aa; color: #9a3412; }
+.band-high { background: var(--danger-bg); border-color: #fecaca; color: #991b1b; }
+.band-na { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+.verdict-score { font-size: 1.6rem; font-weight: 800; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.kpi-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+}
+.kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.kpi-val { font-size: 1.12rem; font-weight: 700; margin-top: 4px; }
+.subscore-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px; margin-bottom: 22px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 20px; margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 12px; font-size: 1.12rem; }
+.sub-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.sub-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sub-title { font-weight: 700; font-size: 1rem; }
+.score-pill {
+  padding: 3px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+  background: #e2e8f0; color: #0f172a;
+}
+.meter { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.sub-exp { font-size: 0.9rem; color: #334155; margin: 0 0 10px; }
+.sub-inputs { list-style: none; padding: 0; margin: 0; font-size: 0.86rem; }
+.sub-inputs li { padding: 3px 0; border-top: 1px dashed #f1f5f9; display: flex; justify-content: space-between; gap: 8px; }
+.src-ref { font-size: 0.78rem; color: #475569; font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8fafc; }
+td.wrap { white-space: normal; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+.badge-ok { background: var(--ok-bg); color: var(--ok); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.price-svg { width: 100%; height: auto; display: block; }
+.bar-chart { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; font-size: 0.88rem; }
+.bar-track { height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; }
+.bar-val { text-align: right; font-weight: 600; }
+.empty-box { padding: 14px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; color: var(--muted); }
+.muted { color: var(--muted); }
+.footer {
+  margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  
+  
+  
+  <header class="header-card">
+    <div>
+      <h1 style="margin:0;">Side-by-Side Comparison: BONK vs JUP</h1>
+      <div class="token-sub">
+        <a href="https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener">Bonk (BONK)</a>
+        vs
+        <a href="https://solscan.io/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" target="_blank" rel="noopener">Jupiter (JUP)</a>
+      </div>
+    </div>
+  </header>
+  <div class="attr-strip"><span><a href="https://www.coingecko.com" target="_blank" rel="noopener">Data provided by CoinGecko</a></span><span>·</span><span><a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a></span></div>
+  <section class="card">
+    <h2>Comparison Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dimension</th><th>Bonk (BONK)</th><th>Jupiter (JUP)</th></tr></thead>
+        <tbody><tr><td><strong>Mint Address</strong></td><td><a class="mono" href="https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener">DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</a></td><td><a class="mono" href="https://solscan.io/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" target="_blank" rel="noopener">JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</a></td></tr>
+<tr><td><strong>CoinGecko Rank</strong></td><td>#164 <a class="src-ref" href="#source-S5">[S5]</a></td><td>#79 <a class="src-ref" href="#source-S19">[S19]</a></td></tr>
+<tr><td><strong>Spot Price</strong></td><td>$0.0000017873 <a class="src-ref" href="#source-S6">[S6]</a></td><td>$0.202554 <a class="src-ref" href="#source-S20">[S20]</a></td></tr>
+<tr><td><strong>24h Change</strong></td><td>+3.49% <a class="src-ref" href="#source-S5">[S5]</a></td><td>+11.60% <a class="src-ref" href="#source-S19">[S19]</a></td></tr>
+<tr><td><strong>Market Cap</strong></td><td>$157.27M <a class="src-ref" href="#source-S6">[S6]</a></td><td>$672.35M <a class="src-ref" href="#source-S20">[S20]</a></td></tr>
+<tr><td><strong>FDV</strong></td><td>$157.27M <a class="src-ref" href="#source-S6">[S6]</a></td><td>$1.39B <a class="src-ref" href="#source-S20">[S20]</a></td></tr>
+<tr><td><strong>24h Volume</strong></td><td>$658,503.62 <a class="src-ref" href="#source-S6">[S6]</a></td><td>$6.00M <a class="src-ref" href="#source-S20">[S20]</a></td></tr>
+<tr><td><strong>DEX Pool Reserve</strong></td><td>$1.30M <a class="src-ref" href="#source-S6">[S6]</a></td><td>$3.07M <a class="src-ref" href="#source-S20">[S20]</a></td></tr>
+<tr><td><strong>Reserve / MCap</strong></td><td>0.82%</td><td>0.46%</td></tr>
+<tr><td><strong>Top-Pool Share</strong></td><td>25.43%</td><td>44.31%</td></tr>
+<tr><td><strong>Top-10 Holder Share</strong></td><td>40.78% <a class="src-ref" href="#source-S7">[S7]</a></td><td>64.67% <a class="src-ref" href="#source-S21">[S21]</a></td></tr>
+<tr><td><strong>Total Holders</strong></td><td>1,015,163 <a class="src-ref" href="#source-S7">[S7]</a></td><td>825,122 <a class="src-ref" href="#source-S21">[S21]</a></td></tr>
+<tr><td><strong>30d Holder Trend</strong></td><td>-1.14% <a class="src-ref" href="#source-S9">[S9]</a></td><td>-0.49% <a class="src-ref" href="#source-S23">[S23]</a></td></tr>
+<tr><td><strong>Annualized Volatility</strong></td><td>106.30% <a class="src-ref" href="#source-S10">[S10]</a></td><td>119.93% <a class="src-ref" href="#source-S24">[S24]</a></td></tr>
+<tr><td><strong>Max Drawdown</strong></td><td>39.83% <a class="src-ref" href="#source-S10">[S10]</a></td><td>27.38% <a class="src-ref" href="#source-S24">[S24]</a></td></tr>
+<tr><td><strong>Mint Authority Cross-Check</strong></td><td>AGREE</td><td>AGREE</td></tr>
+<tr><td><strong>Freeze Authority Cross-Check</strong></td><td>AGREE</td><td>AGREE</td></tr>
+<tr><td><strong>GeckoTerminal gt_score</strong></td><td>75.58/100 <a class="src-ref" href="#source-S7">[S7]</a></td><td>89.61/100 <a class="src-ref" href="#source-S21">[S21]</a></td></tr>
+<tr><td><strong>Composite Score &amp; Verdict</strong></td><td>Moderate (71.2/100, based on 5/5 pillars)</td><td>Moderate (68.9/100, based on 5/5 pillars)</td></tr>
+<tr><td><strong>Liquidity Sub-Score</strong></td><td>64.4/100</td><td>62.5/100</td></tr>
+<tr><td><strong>Holder Concentration Sub-Score</strong></td><td>59.3/100</td><td>38.5/100</td></tr>
+<tr><td><strong>Market Stability Sub-Score</strong></td><td>48.5/100</td><td>56.9/100</td></tr>
+<tr><td><strong>Security Flags Sub-Score</strong></td><td>89.4/100</td><td>92.2/100</td></tr>
+<tr><td><strong>Maturity &amp; Presence Sub-Score</strong></td><td>94.2/100</td><td>94.2/100</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card"><h2>Source appendix</h2><div class="table-wrap"><table><thead><tr><th>Key</th><th>Source</th><th>Endpoint</th><th>HTTP Status</th><th>Fetched At (UTC)</th><th>Notes</th></tr></thead><tbody><tr id="source-S1"><td><strong>S1</strong></td><td>CoinGecko</td><td class="mono wrap">/search?query=BONK</td><td>200</td><td class="mono">2026-12-06T10:53:12Z</td><td class="wrap">cache hit</td></tr><tr id="source-S2"><td><strong>S2</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/bonk?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</td><td>200</td><td class="mono">2026-12-06T10:53:14Z</td><td class="wrap">cache hit</td></tr><tr id="source-S3"><td><strong>S3</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/bonk-on-base?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</td><td>200</td><td class="mono">2026-12-06T10:53:16Z</td><td class="wrap">cache hit</td></tr><tr id="source-S4"><td><strong>S4</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/bonk-on-eth?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</td><td>200</td><td class="mono">2026-12-06T10:53:18Z</td><td class="wrap">cache hit</td></tr><tr id="source-S5"><td><strong>S5</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/based-bonk?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</td><td>200</td><td class="mono">2026-12-06T10:53:19Z</td><td class="wrap">cache hit</td></tr><tr id="source-S6"><td><strong>S6</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools</td><td>200</td><td class="mono">2026-12-06T10:53:21Z</td><td class="wrap">cache hit</td></tr><tr id="source-S7"><td><strong>S7</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info</td><td>200</td><td class="mono">2026-12-06T10:53:23Z</td><td class="wrap">cache hit</td></tr><tr id="source-S8"><td><strong>S8</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders</td><td>200</td><td class="mono">2026-12-06T10:53:24Z</td><td class="wrap">cache hit</td></tr><tr id="source-S9"><td><strong>S9</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/holders_chart?days=30</td><td>200</td><td class="mono">2026-12-06T10:53:26Z</td><td class="wrap">cache hit</td></tr><tr id="source-S10"><td><strong>S10</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/ohlcv/day?limit=30</td><td>200</td><td class="mono">2026-12-06T10:53:28Z</td><td class="wrap">cache hit</td></tr><tr id="source-S11"><td><strong>S11</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1</td><td>200</td><td class="mono">2026-12-06T10:53:29Z</td><td class="wrap">cache hit</td></tr><tr id="source-S12"><td><strong>S12</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/categories/list</td><td>200</td><td class="mono">2026-12-06T10:53:31Z</td><td class="wrap">cache hit</td></tr><tr id="source-S13"><td><strong>S13</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/markets?vs_currency=usd&amp;category=solana-meme-coins&amp;order=market_cap_desc&amp;per_page=10&amp;page=1</td><td>200</td><td class="mono">2026-12-06T10:53:33Z</td><td class="wrap">cache hit</td></tr><tr id="source-S14"><td><strong>S14</strong></td><td>Solana RPC</td><td class="mono wrap">RPC POST getAccountInfo</td><td>200</td><td class="mono">2026-12-06T10:54:03Z</td><td class="wrap">live</td></tr><tr id="source-S15"><td><strong>S15</strong></td><td>Solana RPC</td><td class="mono wrap">RPC POST getTokenSupply</td><td>200</td><td class="mono">2026-12-06T10:54:04Z</td><td class="wrap">live</td></tr><tr id="source-S16"><td><strong>S16</strong></td><td>Solana RPC</td><td class="mono wrap">RPC POST getSlot</td><td>200</td><td class="mono">2026-12-06T10:54:06Z</td><td class="wrap">live</td></tr><tr id="source-S17"><td><strong>S17</strong></td><td>CoinGecko</td><td class="mono wrap">/search?query=JUP</td><td>200</td><td class="mono">2026-12-06T10:53:38Z</td><td class="wrap">cache hit</td></tr><tr id="source-S18"><td><strong>S18</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/jupiter-exchange-solana?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</td><td>200</td><td class="mono">2026-12-06T10:53:39Z</td><td class="wrap">cache hit</td></tr><tr id="source-S19"><td><strong>S19</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/jupiter?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</td><td>200</td><td class="mono">2026-12-06T10:53:41Z</td><td class="wrap">cache hit</td></tr><tr id="source-S20"><td><strong>S20</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?include=top_pools</td><td>200</td><td class="mono">2026-12-06T10:53:43Z</td><td class="wrap">cache hit</td></tr><tr id="source-S21"><td><strong>S21</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info</td><td>200</td><td class="mono">2026-12-06T10:53:45Z</td><td class="wrap">cache hit</td></tr><tr id="source-S22"><td><strong>S22</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders</td><td>200</td><td class="mono">2026-12-06T10:53:46Z</td><td class="wrap">cache hit</td></tr><tr id="source-S23"><td><strong>S23</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/holders_chart?days=30</td><td>200</td><td class="mono">2026-12-06T10:53:48Z</td><td class="wrap">cache hit</td></tr><tr id="source-S24"><td><strong>S24</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/ohlcv/day?limit=30</td><td>200</td><td class="mono">2026-12-06T10:53:50Z</td><td class="wrap">cache hit</td></tr><tr id="source-S25"><td><strong>S25</strong></td><td>CoinGecko</td><td class="mono wrap">/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools?page=1</td><td>200</td><td class="mono">2026-12-06T10:53:52Z</td><td class="wrap">cache hit</td></tr><tr id="source-S26"><td><strong>S26</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/categories/list</td><td>200</td><td class="mono">2026-12-06T10:53:31Z</td><td class="wrap">cache hit</td></tr><tr id="source-S27"><td><strong>S27</strong></td><td>CoinGecko</td><td class="mono wrap">/coins/markets?vs_currency=usd&amp;category=decentralized-exchange&amp;order=market_cap_desc&amp;per_page=10&amp;page=1</td><td>200</td><td class="mono">2026-12-06T10:53:53Z</td><td class="wrap">cache hit</td></tr><tr id="source-S28"><td><strong>S28</strong></td><td>Solana RPC</td><td class="mono wrap">RPC POST getAccountInfo</td><td>200</td><td class="mono">2026-12-06T10:54:06Z</td><td class="wrap">live</td></tr><tr id="source-S29"><td><strong>S29</strong></td><td>Solana RPC</td><td class="mono wrap">RPC POST getTokenSupply</td><td>200</td><td class="mono">2026-12-06T10:54:08Z</td><td class="wrap">live</td></tr><tr id="source-S30"><td><strong>S30</strong></td><td>Solana RPC</td><td class="mono wrap">RPC POST getSlot</td><td>200</td><td class="mono">2026-12-06T10:54:09Z</td><td class="wrap">live</td></tr></tbody></table></div></section>
+  <footer class="footer"><div><a href="https://www.coingecko.com" target="_blank" rel="noopener">Data provided by CoinGecko</a> · <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a> · <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener">Powered by CoinGecko API</a></div><div>Research aid only, not financial advice.</div></footer>
+</div>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Grounded, source-traceable due-diligence memos and two-token comparisons for Solana tokens — built with Python 3.10+ standard library only, CoinGecko & GeckoTerminal APIs, and independent Solana JSON-RPC verification.
 
+**Demo video (2:47):** https://youtu.be/4kWgdwtKf_4
+
 ## Screenshots
 
 Real live runs (BONK/JUP, 2026-12-06). Full sample outputs are in [`examples/`](examples/).
